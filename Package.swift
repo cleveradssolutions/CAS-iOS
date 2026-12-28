@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.2
 // The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
@@ -66,9 +66,9 @@ enum CAS: String, CaseIterable {
                 .LiftoffMonetize,
                 .InMobi,
                 .Chartboost,
-                .Kidoz,
                 .Mintegral,
                 .YangoAds,
+                .Kidoz,
             ]),
             ("AdsPublishingSolutions", [
                 .IronSource,
@@ -146,26 +146,26 @@ let package = Package(
         .package(url: "https://github.com/InMobi/InMobiSDK-Swift-Package.git", exact: "11.5.0"),
         .package(url: "https://github.com/ChartBoost/chartboost-monetization-ios-sdk.git", exact: "9.14.2"),
         .package(url: "https://github.com/inner-active/DTExchangeSDK-iOS-SPM.git", exact: "8.5.2"),
-        .package(url: "https://github.com/Kidoz-SDK/kidoz-sdk-swift-package.git", exact: "10.1.5"),
         .package(url: "https://github.com/Mintegral-official/MintegralAdSDK-Swift-Package.git", exact: "8.1.9"),
-        .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", exact: "13.7.0"),
-        .package(url: "https://github.com/bytedance/AdsGlobalPackage.git", exact: "8.4.0-release.8"),
+        .package(url: "https://github.com/AppLovin/AppLovin-MAX-Swift-Package.git", exact: "13.7.1"),
+        .package(url: "https://github.com/bytedance/AdsGlobalPackage.git", exact: "8.4.0-release.9"),
         .package(url: "https://github.com/bigo-ads/BigoADS-Swift-Package.git", exact: "6.2.0"),
-        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-ios.git", exact: "8.7.0"),
+        .package(url: "https://github.com/yandexmobile/yandex-ads-sdk-ios.git", exact: "8.6.0"),
         .package(url: "https://github.com/facebook/FBAudienceNetwork.git", exact: "6.22.1"),
         .package(url: "https://bitbucket.org/ysocorp/ysonetwork-ios-sdk.git", exact: "1.2.1"),
         .package(url: "https://github.com/StartApp-SDK/StartAppSDK-SwiftPackage.git", exact: "4.15.0"),
         .package(url: "https://github.com/JunGroupProductions/HyprMX-SDK-SPM.git", exact: "6.4.7"),
         .package(url: "https://github.com/Ogury/ogury-sdk-spm.git", exact: "5.4.0"),
+        .package(url: "https://github.com/Kidoz-SDK/kidoz-sdk-swift-package.git", exact: "10.1.5"),
         .package(url: "https://github.com/Prado-SDK/prado-sdk-swift-package.git", exact: "10.1.5"),
         .package(url: "https://github.com/vervegroup/Smaato-ios-sdk-standalone.git", exact: "23.2.3"),
         .package(url: "https://github.com/cloudadrd/zMaticooPodSpec.git", exact: "2.3.3"),
         .package(url: "https://github.com/vervegroup/hybid-ios-spm-sdk.git", exact: "3.9.3"),
+        .package(url: "https://github.com/bidease/BideaseSDK-iOS.git", exact: "3.0.4"),
+        .package(url: "https://github.com/moloco/moloco-sdk-ios-spm.git", exact: "4.13.0"),
+        .package(url: "https://github.com/blueseasx/BlueSeaSDK-Swift-Package.git", exact: "1.9.1"),
         .package(url: "https://github.com/PubMatic/OpenWrapSDK-Swift-Package.git", exact: "5.6.0"),
         .package(url: "https://github.com/displayio/DIOSDK.git", exact: "4.8.2"),
-        .package(url: "https://github.com/bidease/BideaseSDK-iOS.git", exact: "3.0.3"),
-        .package(url: "https://github.com/moloco/moloco-sdk-ios-spm.git", exact: "4.12.0"),
-        .package(url: "https://github.com/blueseasx/BlueSeaSDK-Swift-Package.git", exact: "1.9.1"),
         .package(url: "https://github.com/bidmachine/BidMachine-SPM.git", exact: "3.8.2"),
     ],
 
@@ -195,8 +195,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: baseBinary,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CleverAdsSolutions-4.8.5-beta1.zip",
-            checksum: "1f2187dac5c8453dacc3a4a6126d77dd850885c013d21d52906e8a41a23740ea"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CleverAdsSolutions-4.9.0.zip",
+            checksum: "d96414468e7525acd23c19261a9f0fecef23b2b73721f093ed1dba950f10a585"
         ),
 
         // MARK: - IronSource
@@ -208,12 +208,12 @@ let package = Package(
                 .target(name: baseTarget),
                 .product(name: "UnityMediationSDK", package: "LevelPlay-Swift-Package"),
             ],
-            path: CAS.IronSource.pathAdapter,
+            path: CAS.IronSource.pathAdapter
         ),
         .binaryTarget(
             name: CAS.IronSource.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CASMediationIronSource-9.8.0.0.zip",
-            checksum: "b930fbe5604170ec4ffa009ce67d314f6b24ed4b6477979e6bc2cd8dbcfb5b11"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationIronSource-9.8.0.1.zip",
+            checksum: "a09475c34ff90f5117e9ce2eda96fbbe56772c515642c7eb563e68ebc59aacf5"
         ),
 
         // MARK: - UnityAds
@@ -226,7 +226,7 @@ let package = Package(
                 .target(name: CAS.IronSource.target),
                 .product(name: "UnityAds", package: "Unity-Ads-Swift-Package"),
             ],
-            path: CAS.UnityAds.pathAdapter,
+            path: CAS.UnityAds.pathAdapter
         ),
         .binaryTarget(
             name: CAS.UnityAds.binaryAdapter,
@@ -304,8 +304,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.AppLovin.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CASMediationAppLovin-13.7.0.0.zip",
-            checksum: "55cf26d7d34b562f2dbd47fcec8e9eaf5ae70476c6f82ec6ac310e6efd28f48f"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationAppLovin-13.7.1.0.zip",
+            checksum: "0ace2bb87896c9ee3361ea99effa4704b9fb0a63a73bd6ab2569957e7aebc690"
         ),
 
         // MARK: GoogleAds
@@ -416,8 +416,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.Exchange.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.6.3/CASMediationExchange-4.6.3.0.zip",
-            checksum: "4460805507d5e5c200c8f87476ade6fc11b48df52c30457a81c45091fbb6d931"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationExchange-4.9.2.0.zip",
+            checksum: "a1a77f6538d7a626c68f09495ce7968335d2bf75f37d25222d13a14e99d0cae4"
         ),
 
         // MARK: - CrossPromo
@@ -435,8 +435,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.CrossPromo.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.1-beta1/CASMediationCrossPromo-4.8.0.0.zip",
-            checksum: "cb9123705a7f45aabc495435d202a0ef55280a0560df884d77be7c9c24f2fced"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationCrossPromo-4.9.0.0.zip",
+            checksum: "d3e83fdb262a11ee072f74553cf36e4d83b2dd0361add8131defa883b1e85126"
         ),
 
         // MARK: - InMobi
@@ -465,12 +465,12 @@ let package = Package(
                 .target(name: CAS.IronSource.target),
                 .product(name: "YandexMobileAds", package: "yandex-ads-sdk-ios"),
             ],
-            path: CAS.YangoAds.pathAdapter,
+            path: CAS.YangoAds.pathAdapter
         ),
         .binaryTarget(
             name: CAS.YangoAds.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CASMediationYangoAds-8.7.0.0.zip",
-            checksum: "437cee353b1110de8581bf6626293f9ad15631ef2336a184f98c507483d64123"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationYangoAds-8.7.0.1.zip",
+            checksum: "008db09a22f0381b85a51a1f4edb26269f285ba2f6ce8aa3fbb5ddb20d83d9c6"
         ),
 
         // MARK: - YsoNetwork
@@ -499,7 +499,7 @@ let package = Package(
                 .target(name: CAS.GoogleAds.target),
                 .product(name: "FBAudienceNetwork", package: "FBAudienceNetwork"),
             ],
-            path: CAS.AudienceNetwork.pathAdapter,
+            path: CAS.AudienceNetwork.pathAdapter
         ),
         .binaryTarget(
             name: CAS.AudienceNetwork.binaryAdapter,
@@ -520,8 +520,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.Pangle.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CASMediationPangle-8.4.0.8.0.zip",
-            checksum: "93135739dcc859f1264ba8cc0aee73dacc6eb505665e16fbb37e7518b87520e6"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationPangle-8.4.0.9.0.zip",
+            checksum: "cab83167604a1af287345c513189ab0527ca0dd60fff2c54da7d53e871c8708d"
         ),
 
         // MARK: - Maticoo
@@ -584,7 +584,7 @@ let package = Package(
                 .target(name: CAS.IronSource.target),
                 .product(name: "ChartboostSDK", package: "chartboost-monetization-ios-sdk"),
             ],
-            path: CAS.Chartboost.pathAdapter,
+            path: CAS.Chartboost.pathAdapter
         ),
         .binaryTarget(
             name: CAS.Chartboost.binaryAdapter,
@@ -673,8 +673,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.Moloco.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0-beta3/CASMediationMoloco-4.12.0.0.zip",
-            checksum: "bca185c301b623c9ee5711b9428ec1adb18d769a2606246bd14cf54fc35ddc54"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationMoloco-4.13.0.0.zip",
+            checksum: "f2124f06c4e7aeabfc82978a0a48df419b2a10784728a088ebd1792a7ff77e7c"
         ),
         
         // MARK: - BlueSea
@@ -707,8 +707,8 @@ let package = Package(
         ),
         .binaryTarget(
             name: CAS.Bidease.binaryAdapter,
-            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0-beta3/CASMediationBidease-3.0.3.0.zip",
-            checksum: "2e38d9af2e4c927af93c3649dfaec65e82737b5afe96184de0c7754074a772fb"
+            url: "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CASMediationBidease-3.0.4.0.zip",
+            checksum: "d91fae02e01a096449ca48261cbd1d1366ce4cb442f7368c401064c74ba53759"
         ),
 
         // MARK: - BidMachine

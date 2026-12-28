@@ -1,10 +1,15 @@
 ## Yango Ads iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationYangoAds', '8.7.0.0'
+pod 'CASMediationYangoAds', '8.7.0.1'
 ```
+
+### 8.7.0.1
+- Rolled back to YangoAds 8.6.0 due to a crash in the Yango Ads SDK when it is statically linked.
+- Fixed a rare division by zero error when calculating the aspect ratio for native ads
 
 ### 8.7.0.0
 - Certified with YangoAds - 8.7.0
+- Not recommended: use 8.6.0.0 instead.
 
 ### 8.6.0.0
 - Certified with YangoAds - 8.6.0

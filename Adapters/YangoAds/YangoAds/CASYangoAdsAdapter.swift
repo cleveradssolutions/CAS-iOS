@@ -25,13 +25,12 @@ private final class CASYangoAdsAdapter: MediationAdapterBase {
 
     override func getSDKVersion() -> String { YandexAds.sdkVersion.stringValue }
     override func getAdapterVersion() -> String {
-        return "8.6.0.0"
+        return "8.7.0.1"
     }
 
     override func supportBidding() -> UInt {
         return MediationAdapterSupport.allFormats
             | MediationAdapterSupport.cas
-            | MediationAdapterSupport.max
             | MediationAdapterSupport.iron
     }
 
@@ -41,7 +40,7 @@ private final class CASYangoAdsAdapter: MediationAdapterBase {
             YandexAds.enableLogging()
         }
         didChangeUserPrivacy(request.privacy)
-        YandexAds.enableVisibilityErrorIndicator(for: request.isTestRequest ? .hardware : .none)
+        YandexAds.enableVisibilityErrorIndicator(for: request.isTestRequest ? [.hardware, .simulator] : .none)
 
         // Not tested
         // MobileAds.audioSessionManager().isAutomaticallyManaged = !request.isAudioSessionAppManaged
@@ -59,6 +58,7 @@ private final class CASYangoAdsAdapter: MediationAdapterBase {
         YandexAds.initializeSDK {
             request.success()
         }
+
     }
 
     override func collectSignals(request: MediationAdSignalRequest) {
@@ -90,9 +90,8 @@ private final class CASYangoAdsAdapter: MediationAdapterBase {
         if loaderToken == nil {
             loaderToken = BidderTokenLoader()
         }
-        
-        Task {
-            let token = await loaderToken?.loadBidderToken(request: config)
+
+        loaderToken?.loadBidderToken(request: config) { token in
             request.success(signalsData: token ?? "")
         }
     }

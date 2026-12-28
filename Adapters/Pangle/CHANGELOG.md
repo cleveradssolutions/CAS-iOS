@@ -1,7 +1,11 @@
 ## Pangle iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationPangle', '8.4.0.8.0'
+pod 'CASMediationPangle', '8.4.0.9.0'
 ```
+
+### 8.4.0.9.0
+- Certified with Pangle - 8.4.0.9
+- Added retries for bidding signal collection when Pangle returns temporary errors in the first session.
 
 ### 8.4.0.8.0
 - Certified with Pangle - 8.4.0.8

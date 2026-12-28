@@ -1,7 +1,10 @@
 ## Cross Promo iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationCrossPromo', '4.8.0.0'
+pod 'CASMediationCrossPromo', '4.9.0.0'
 ```
+
+### 4.9.0.0
+- Compatibility improvements for CAS 4.9.0.
 
 ### 4.8.0.0
 - Updated error handling.

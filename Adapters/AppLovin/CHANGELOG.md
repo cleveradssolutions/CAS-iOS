@@ -1,7 +1,11 @@
 ## AppLovin iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationAppLovin', '13.7.0.0'
+pod 'CASMediationAppLovin', '13.7.1.0'
 ```
+
+### 13.7.1.0
+- Certified with AppLovin - 13.7.1
+- Compatibility improvements for CAS 4.9.0.
 
 ### 13.7.0.0
 - Certified with AppLovin - 13.7.0

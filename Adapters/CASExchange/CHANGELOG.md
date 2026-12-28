@@ -1,7 +1,14 @@
 ## CAS Exchange iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationCASExchange', '4.9.1.0'
+pod 'CASMediationCASExchange', '4.9.2.0'
 ```
+
+### 4.9.2.0
+- Update OM SDK 1.6.14
+- Fixed duplicate click tracking on end cards.
+- Fixed handling of video playback and MRAID loading failures.
+- Fixed execution of JavaScript tracking beacons.
+- Reduced memory usage when loading large images.
 
 ### 4.9.1.0
 - Handle redirects on background

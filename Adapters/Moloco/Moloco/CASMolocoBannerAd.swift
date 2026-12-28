@@ -41,6 +41,9 @@ final class CASMolocoBannerAd: MediationAdBase, MediationBannerAd, MediationAdLo
     func didLoad(ad: MolocoAd) {
         guard let request else { return }
         self.request = nil
+        //        if let cpm = ad.revenue ?? nil {
+        //            costPerMille = cpm.doubleValue
+        //        }
         creativeId = ad.creativeId as? String
 
         // Moloco SDK delivers didLoad on the main queue after sizing, so the size is final here.

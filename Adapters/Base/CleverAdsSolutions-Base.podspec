@@ -1,11 +1,11 @@
 Pod::Spec.new do |s|
   s.name                = "CleverAdsSolutions-Base"
-  s.version             = "4.8.5-beta1"
+  s.version             = "4.9.0"
   s.summary             = "Monetize your mobile applications easy with CAS.AI iOS framework"
   s.homepage            = "https://github.com/cleveradssolutions/CAS-iOS"
   s.license             = { :type => "Commercial License", :file => "LICENSE.md" }
   s.author              = { "CleverAdsSolutions LTD" => "support@cas.ai" }
-  s.source              = { :http => "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.8.5-beta1/CleverAdsSolutions-4.8.5-beta1.zip" }
+  s.source              = { :http => "https://github.com/cleveradssolutions/CAS-iOS/releases/download/4.9.0/CleverAdsSolutions-4.9.0.zip" }
   s.platform            = :ios, '15.0'
   s.swift_version       = '5.0'
   s.cocoapods_version   = '>= 1.13.0'

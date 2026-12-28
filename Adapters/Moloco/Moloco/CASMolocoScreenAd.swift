@@ -27,6 +27,8 @@ final class CASMolocoScreenAd: MediationAdBase, MediationScreenAd, MediationAdLo
         request = nil
     }
 
+    // MARK: - Present
+
     func presentScreen(delegate: MediationAdDelegate) {
         guard ad.isReady else {
             delegate.didFailToPresentAd(self, error: AdError.notReady)
@@ -45,6 +47,9 @@ final class CASMolocoScreenAd: MediationAdBase, MediationScreenAd, MediationAdLo
     func didLoad(ad: MolocoAd) {
         guard let request else { return }
         self.request = nil
+//        if let cpm = ad.revenue ?? nil {
+//            costPerMille = cpm.doubleValue
+//        }
         creativeId = ad.creativeId as? String
 
         request.success(ad: self)

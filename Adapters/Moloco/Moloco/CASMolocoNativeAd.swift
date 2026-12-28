@@ -27,6 +27,8 @@ final class CASMolocoNativeAd: MediationNativeAdContent, MolocoNativeAdDelegate 
         nativeAd.destroy()
     }
 
+    // MARK: - Assets
+
     override var headline: String? { molocoAssets.title }
     override var body: String? { molocoAssets.description }
     override var callToAction: String? { molocoAssets.ctaTitle }
@@ -34,16 +36,21 @@ final class CASMolocoNativeAd: MediationNativeAdContent, MolocoNativeAdDelegate 
     override var icon: UIImage? { molocoAssets.appIcon }
     override var starRating: NSNumber? { molocoAssets.rating as NSNumber }
     override var hasVideoContent: Bool { molocoAssets.videoView != nil }
-    override var mediaImage: UIImage? { molocoAssets.mainImage }
+
+    // MARK: - Media
 
     override func createMediaContent(frame: CGRect) -> UIView? {
-        if let videoView = molocoAssets.videoView {
-            videoView.frame = frame
-            return videoView
+        // Since Moloco SDK 4.13.0 image ads have no mainImage: the image is rendered
+        // by the SDK mediaView, which also contains the Moloco ad badge.
+        // Video ads still provide videoView (Moloco docs: videoView ?? mediaView).
+        if let mediaView = molocoAssets.videoView ?? molocoAssets.mediaView {
+            mediaView.frame = frame
+            return mediaView
         }
-        // Fallback create MediaView for Media Image in super
-        return super.createMediaContent(frame: frame)
+        return nil
     }
+
+    // MARK: - Render
 
     override func didRender(
         in view: UIView,
@@ -51,15 +58,11 @@ final class CASMolocoNativeAd: MediationNativeAdContent, MolocoNativeAdDelegate 
         delegate: MediationAdDelegate
     ) {
         overrideClickHandling(for: assets.clickableViews)
-        overrideImpressionHandling(for: view)
+        nativeAd.handleImpression()
     }
 
     override func performUserClick(on assetView: UIView?) {
         nativeAd.handleClick()
-    }
-
-    override func performViewImpression() {
-        nativeAd.handleImpression()
     }
 
     // MARK: - MolocoNativeAdDelegate

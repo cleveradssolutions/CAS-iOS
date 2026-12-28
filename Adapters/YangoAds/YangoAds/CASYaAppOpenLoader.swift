@@ -39,4 +39,5 @@ class CASYaAppOpenLoader: NSObject, MediationAdLoaderWork {
             }
         }
     }
+
 }

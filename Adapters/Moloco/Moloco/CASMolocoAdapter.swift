@@ -19,7 +19,7 @@ private final class CASMolocoAdapter: MediationAdapterBase {
     private var mediationName: String = "cas"
 
     override func getAdapterVersion() -> String {
-        return "4.11.1.0"
+        return "4.13.0.0"
     }
 
     override func getSDKVersion() -> String {
@@ -67,6 +67,8 @@ private final class CASMolocoAdapter: MediationAdapterBase {
             }
         }
     }
+
+    // MARK: - Load
 
     override func loadAd(request: MediationBannerAdRequest) -> MediationAdLoader? {
         if request.adSize.height < 50 {
@@ -168,14 +170,20 @@ private final class CASMolocoAdapter: MediationAdapterBase {
 
     private func molocoBannerAdSize(for request: MediationBannerAdRequest) -> MolocoBannerAdSize {
         let adSize = request.adSize
+
+        // Fixed (mrec)
         if request.adSizeId == 2 {
             return .mrec
         }
+
+        // Adaptive, InLine
         if adSize.isAdaptive {
             return .anchoredAdaptive(width: Int(adSize.width))
         } else if adSize.isInline {
             return .inlineAdaptive(width: Int(adSize.width))
         }
+
+        // Standard banner or leaderboard
         return .standard
     }
 }

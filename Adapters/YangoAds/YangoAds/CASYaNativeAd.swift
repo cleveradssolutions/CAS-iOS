@@ -63,7 +63,8 @@ class CASYaNativeAd: MediationNativeAdContent, NativeAdDelegate {
             if let media = assets.media {
                 return media.aspectRatio
             }
-            if let imageSize = assets.image?.size {
+            if let imageSize = assets.image?.size,
+               imageSize.height > 0 {
                 return imageSize.width / imageSize.height
             }
         }

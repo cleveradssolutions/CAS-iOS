@@ -1,7 +1,12 @@
 ## Moloco iOS Mediation Adapter Changelog
 ```ruby
-pod 'CASMediationMoloco', '4.12.0.0'
+pod 'CASMediationMoloco', '4.13.0.0'
 ```
+
+### 4.13.0.0
+- Certified with Moloco - 4.13.0
+- Updated Native Ads to render image ads using the Moloco media view.
+- The `mediaImage` property is no longer available for Moloco Native Ads.
 
 ### 4.12.0.0
 - Certified with Moloco - 4.12.0
